@@ -1,0 +1,46 @@
+var cv = document.getElementById('c'),
+    x  = cv.getContext('2d'),
+    W  = 360,
+    H  = 400;
+
+// High-DPI / Retina support for sharper graphics
+(function() {
+  var dpr = window.devicePixelRatio || 1;
+  cv.width  = W * dpr;
+  cv.height = H * dpr;
+  cv.style.width  = W + 'px';
+  cv.style.height = H + 'px';
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.imageSmoothingEnabled = true;
+})();var last = performance.now(), tick = 0;
+
+function loop(t) {
+  var dt = Math.min(.05, (t - last) / 1000);
+  last = t;
+
+  // ... lógica de movimento, partículas, shake, sistemas ...
+
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function draw() {
+  var _tt = performance.now() / 1000,
+      _ph = (_tt % 120) / 120,
+      _nt = .5 - .5 * Math.cos(_ph * 6.2832),
+      _mv = keys.l || keys.r || keys.u || keys.d;
+
+  x.save();
+  x.translate(shakeX, shakeY);   // screen shake
+
+  // fundo, ruas, prédios, NPCs, carros, partículas, jogador, minimapa, etc.
+  // Tudo desenhado em coordenadas lógicas (0..W, 0..H)
+
+  x.restore();
+
+  // atualiza HUD (DOM)
+  document.getElementById('money').textContent = '$ ' + G.money;
+  // ...
+}
+
+requestAnimationFrame(loop);
